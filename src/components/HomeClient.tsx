@@ -461,6 +461,39 @@ export default function HomeClient({ initialData }: { initialData: any }) {
 
   const slide = banners[activeSlide] || heroSlides[0];
 
+  const [countdown, setCountdown] = useState<{
+    days: number;
+    hours: number;
+    minutes: number;
+    seconds: number;
+    isLive: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!slide?.countdownTarget) {
+      setCountdown(null);
+      return;
+    }
+
+    const updateTimer = () => {
+      const targetMs = new Date(slide.countdownTarget).getTime();
+      const diff = targetMs - Date.now();
+      if (isNaN(targetMs) || diff <= 0) {
+        setCountdown({ days: 0, hours: 0, minutes: 0, seconds: 0, isLive: true });
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+      setCountdown({ days, hours, minutes, seconds, isLive: false });
+    };
+
+    updateTimer();
+    const timer = setInterval(updateTimer, 1000);
+    return () => clearInterval(timer);
+  }, [slide?.countdownTarget]);
+
   return (
     <div style={{ overflowX: "hidden" }}>
 
@@ -486,9 +519,75 @@ export default function HomeClient({ initialData }: { initialData: any }) {
                 i === 0 ? <span key={i}>{line}<br /></span> : <span key={i} style={{ color: slide.accent || "var(--red)" }}>{line}</span>
               )}
             </h1>
-            <p style={{ fontSize: 16, color: "var(--gray-600)", marginBottom: 32, lineHeight: 1.7, maxWidth: 440 }}>
+            <p style={{ fontSize: 16, color: "var(--gray-600)", marginBottom: slide.countdownTarget ? 20 : 32, lineHeight: 1.7, maxWidth: 440 }}>
               {slide.subtitle}
             </p>
+            {slide.countdownTarget && countdown && (
+              <div style={{ marginBottom: 26 }}>
+                {countdown.isLive ? (
+                  <div style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    background: "var(--red)",
+                    color: "white",
+                    padding: "10px 18px",
+                    borderRadius: 12,
+                    fontWeight: 800,
+                    fontSize: 14,
+                    letterSpacing: "0.5px",
+                    boxShadow: "0 8px 20px rgba(220, 38, 38, 0.25)"
+                  }}>
+                    🔥 12.12 MEGA SALE IS LIVE NOW!
+                  </div>
+                ) : (
+                  <div>
+                    <div style={{
+                      fontSize: 11,
+                      fontWeight: 800,
+                      textTransform: "uppercase",
+                      letterSpacing: "1px",
+                      color: "var(--red)",
+                      marginBottom: 8
+                    }}>
+                      ⏳ {slide.countdownLabel || "12.12 Sale Goes Live In"}
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                      {[
+                        { label: "Days", val: countdown.days },
+                        { label: "Hrs", val: countdown.hours },
+                        { label: "Mins", val: countdown.minutes },
+                        { label: "Secs", val: countdown.seconds },
+                      ].map((unit) => (
+                        <div key={unit.label} style={{
+                          minWidth: 56,
+                          padding: "8px 10px",
+                          background: "var(--gray-900)",
+                          color: "white",
+                          borderRadius: 12,
+                          textAlign: "center",
+                          boxShadow: "0 6px 14px rgba(0,0,0,0.12)",
+                          border: "1px solid rgba(250, 204, 21, 0.35)"
+                        }}>
+                          <div style={{
+                            fontSize: 20,
+                            fontWeight: 900,
+                            lineHeight: 1.1,
+                            color: "#facc15",
+                            fontVariantNumeric: "tabular-nums"
+                          }}>
+                            {String(unit.val).padStart(2, "0")}
+                          </div>
+                          <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", color: "rgba(255,255,255,0.75)", marginTop: 2 }}>
+                            {unit.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link href={slide.href} className="btn-red" style={{ fontSize: 16, padding: "14px 32px", textDecoration: "none" }}>
                 {slide.cta} <ArrowRight size={18} />

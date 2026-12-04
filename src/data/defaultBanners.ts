@@ -9,20 +9,24 @@ export interface BannerSlide {
   image: string;
   floatingTagTitle?: string;
   floatingTagSubtitle?: string;
+  countdownTarget?: string;
+  countdownLabel?: string;
 }
 
 export const DEFAULT_HERO_SLIDES: BannerSlide[] = [
   {
-    badge: "🔥 Top Trending",
-    title: "Cozy & Stylish\n2-Piece Night Suits",
-    subtitle: "Premium soft fabric, trendy prints for women & kids starting from Rs. 1,450. Cash on delivery nationwide!",
-    cta: "Shop Night Suits",
-    href: "/shop/night-suits",
-    bg: "linear-gradient(135deg, #fff5f5 0%, #fff0e0 100%)",
+    badge: "⚡ 12.12 MEGA SALE",
+    title: "Dastiyab Store\n12.12 Mega Sale",
+    subtitle: "Biggest Year-End Discounts — Up to 50% OFF on Wireless Earbuds, Smart Gadgets, Gift Boxes & More. Cash on Delivery nationwide!",
+    cta: "Shop 12.12 Deals",
+    href: "/shop",
+    bg: "linear-gradient(135deg, #fff5f5 0%, #ffe8e0 55%, #fff7e6 100%)",
     accent: "var(--red)",
-    image: "/images/mashallah-store/women-suit-01.webp",
-    floatingTagTitle: "Trending",
-    floatingTagSubtitle: "Mashallah Store"
+    image: "/images/banners/12-12-sale-banner.webp",
+    floatingTagTitle: "Up to 50% OFF",
+    floatingTagSubtitle: "12.12 Mega Deals",
+    countdownTarget: "2026-12-12T00:00:00+05:00",
+    countdownLabel: "12.12 Sale Goes Live In"
   },
   {
     badge: "⚡ Top Rated Audio",
