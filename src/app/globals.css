@@ -974,3 +974,39 @@ body.mobile-menu-open .chatbot-window {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* === PRODUCT DESCRIPTION (HTML from seed/admin) === */
+.product-description {
+  color: var(--gray-700);
+  line-height: 1.8;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+.product-description p {
+  margin-bottom: 16px;
+}
+.product-description p:last-child {
+  margin-bottom: 0;
+}
+.product-description h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin: 20px 0 10px;
+}
+.product-description h3:first-child {
+  margin-top: 0;
+}
+.product-description ul {
+  margin: 0 0 16px 20px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.product-description li {
+  line-height: 1.8;
+}
+.product-description strong {
+  color: var(--gray-900);
+}

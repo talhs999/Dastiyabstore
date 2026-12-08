@@ -1015,7 +1015,9 @@ Kindly mujhe order confirmation aur delivery time details batadein. Shukriya!`;
 
         {activeTab === "description" && (
           <div className="animate-fade-up">
-            <p style={{ color: "var(--gray-700)", lineHeight: 1.8, fontSize: 15, marginBottom: 24 }}>{product.description}</p>
+            {product.description && (
+              <div className="product-description" dangerouslySetInnerHTML={{ __html: product.description }} />
+            )}
             {product.features && (
               <ul style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {product.features.map((f: string, i: number) => (
